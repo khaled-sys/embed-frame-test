@@ -19,6 +19,6 @@ async function run(){for(const h of hosts){O='https://'+h;ack=false;if(f)f.remov
  f.src=`${O}/customer-data-properties-ui/${portal}/0-1/hs_note_body/layer`;document.body.append(f);log('Trying '+h);
  for(let i=0;i<(ack?60:30)&&!ran;i++){await wait(400);if(!ack)try{f.contentWindow.postMessage({format:'__hs-ifr',v:1,id:'s1',to:'e1',from:'HOST',payload:{type:'SYNC',embedId:'e1',group:'iframeable',name:'poc',appData:{info:{},name:'poc',url:''},embeddedProps:{title:'PoC',show:true,width:600,defaultValue:'',actionButtons:[{name:'x',label:'',props}]}}},O)}catch(_){}}
  if(ran||ack)break}
- if(!ran)log(ack?'Page answered, no script ran.':'No answer. "Refused to connect" means HubSpot sent the frame to its login page: sign in to this portal in this browser and allow third-party cookies.')}
-if(/^\d{1,15}$/.test(portal)){document.querySelector('input').value=portal;run()}
+ if(!ran)log(ack?'Page answered, no script ran.':'No answer. Check the portal ID, sign in to that portal in this browser, and allow third-party cookies (Incognito blocks them).')}
+if(/^[1-9]\d{0,14}$/.test(portal)){document.querySelector('input').value=portal;run()}
 </script></html>
